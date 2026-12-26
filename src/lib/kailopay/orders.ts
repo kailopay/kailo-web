@@ -230,7 +230,7 @@ export async function createOfframp(input: CreateOfframpInput): Promise<Order> {
     method: "POST",
     idempotencyKey: input.idempotencyKey,
     body: {
-      asset: { network: "stellar_testnet", code: "XLM", amount: input.assetAmount },
+      asset: { network: "stellar_testnet", code: "KXLM", amount: input.assetAmount },
       withdrawal: {
         currency: "IDR",
         method: "sandbox_bank_transfer",

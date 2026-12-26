@@ -8,6 +8,35 @@ import { verifyEmail } from "@/lib/kailopay/auth";
 import { rampErrorMessage } from "@/lib/kailopay/errors";
 import { KailopayError } from "@/lib/kailopay/http";
 
+const SUCCESS_MESSAGE = "Your email is verified. You can continue your transaction.";
+const inflightVerifications = new Map<string, Promise<void>>();
+
+function verificationStorageKey(token: string): string {
+  return `kailopay.email-verified.${token}`;
+}
+
+function verifyEmailOnce(token: string): Promise<void> {
+  const storageKey = verificationStorageKey(token);
+  if (typeof window !== "undefined" && window.sessionStorage.getItem(storageKey) === "1") {
+    return Promise.resolve();
+  }
+
+  const existing = inflightVerifications.get(token);
+  if (existing) {
+    return existing;
+  }
+
+  const request = verifyEmail(token)
+    .then(() => {
+      window.sessionStorage.setItem(storageKey, "1");
+    })
+    .finally(() => {
+      inflightVerifications.delete(token);
+    });
+  inflightVerifications.set(token, request);
+  return request;
+}
+
 function VerifyEmailContent() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
@@ -21,12 +50,20 @@ function VerifyEmailContent() {
       return;
     }
 
-    void verifyEmail(token)
+    let cancelled = false;
+    void verifyEmailOnce(token)
       .then(() => {
+        if (cancelled) return;
         setStatus("success");
-        setMessage("Your email is verified. You can continue your transaction.");
+        setMessage(SUCCESS_MESSAGE);
       })
       .catch((caught) => {
+        if (cancelled) return;
+        if (window.sessionStorage.getItem(verificationStorageKey(token)) === "1") {
+          setStatus("success");
+          setMessage(SUCCESS_MESSAGE);
+          return;
+        }
         setStatus("error");
         setMessage(
           caught instanceof KailopayError
@@ -34,6 +71,10 @@ function VerifyEmailContent() {
             : "Could not verify your email.",
         );
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [token]);
 
   return (
