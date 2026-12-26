@@ -52,7 +52,7 @@ export async function previewBuyQuote(
     body: {
       direction: "buy",
       fiat: { currency: "IDR", amount_minor: String(Math.round(amountMinor)) },
-      asset: { network: "stellar_testnet", code: "XLM" },
+      asset: { network: "stellar_testnet", code: "KXLM" },
     },
     signal,
   });
@@ -72,7 +72,7 @@ export async function previewSellQuote(
       fiat: { currency: "IDR" },
       asset: {
         network: "stellar_testnet",
-        code: "XLM",
+        code: "KXLM",
         amount: assetAmount.toFixed(7),
       },
     },

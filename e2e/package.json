@@ -1,0 +1,17 @@
+{
+  "name": "@kailopay/web-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright browser suite for the KailoPay Next.js app.",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:debug": "playwright test --debug",
+    "test:e2e:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^24.3.0",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.9.2"
+  }
+}
