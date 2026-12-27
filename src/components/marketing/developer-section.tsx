@@ -22,7 +22,7 @@ const integrateSteps = [
 
 export function DeveloperSection() {
   return (
-    <section className="landing-dark landing-dark-follow">
+    <section className="landing-feature landing-feature-follow">
       <div className="landing-wrap landing-steps">
         <div>
           <h2>Integrate in three steps.</h2>

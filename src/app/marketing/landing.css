@@ -15,6 +15,7 @@
 .landing-root h1,
 .landing-root h2,
 .landing-root h3 {
+  color: var(--landing-ink);
   font-family: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-stretch: normal;
 }
@@ -292,132 +293,138 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.landing-dark {
+.landing-feature {
   padding: 88px 24px;
-  background: #07090d;
-  color: #c5ced8;
+  background: var(--landing-warm);
+  color: var(--landing-body);
 }
 
-.landing-dark-follow {
+.landing-feature-follow {
   padding-top: 24px;
+  background: var(--landing-paper);
 }
 
-.landing-dark h2 {
+.landing-feature h2 {
   margin: 0 0 12px;
-  color: #fff;
+  color: var(--landing-ink);
   font-size: clamp(32px, 4vw, 52px);
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1.04;
 }
 
-.landing-dark .landing-section-lead {
-  color: #9aa6b4;
+.landing-feature .landing-section-lead {
+  color: var(--landing-body);
 }
 
 .landing-bento {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
 
 .landing-bento-tile {
   display: flex;
   flex-direction: column;
-  min-height: 280px;
-  gap: 18px;
-  padding: 26px;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--landing-line);
   border-radius: 28px;
+  background: #fff;
 }
 
 .landing-bento-buy {
-  grid-row: span 2;
-  min-height: 574px;
-  background: linear-gradient(180deg, #152033, #101722);
+  grid-column: 1 / -1;
+  background: #f7f8ff;
 }
 
 .landing-bento-sell {
-  background: linear-gradient(180deg, #24182f, #17121f);
+  background: #fbf8ff;
 }
 
 .landing-bento-api {
-  background: linear-gradient(180deg, #123028, #10241e);
+  background: #f6fbf8;
 }
 
-.landing-bento-icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 18px;
-  border-radius: 12px;
-  color: #fff;
-  font-size: 15px;
+.landing-bento-kicker {
+  color: var(--landing-muted);
+  font-size: 12px;
   font-weight: 700;
-}
-
-.landing-bento-buy .landing-bento-icon {
-  background: #5b5ef4;
-}
-
-.landing-bento-sell .landing-bento-icon {
-  background: #8b6cff;
-}
-
-.landing-bento-api .landing-bento-icon {
-  background: #2fbf8a;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .landing-bento-tile h3 {
-  margin: 0 0 8px;
-  color: #fff;
+  margin: 0;
+  color: var(--landing-ink);
   font-size: 28px;
   letter-spacing: -0.04em;
 }
 
-.landing-bento-tile p {
-  max-width: 34ch;
+.landing-bento-tile > p {
+  max-width: 42ch;
   margin: 0;
-  color: #c5ced8;
+  color: var(--landing-body);
   font-size: 15px;
   line-height: 1.6;
 }
 
 .landing-bento-tile code {
-  color: #fff;
+  color: var(--landing-ink);
   font-size: 0.95em;
 }
 
-.landing-bento-mock {
-  width: 100%;
-  margin-top: auto;
-  padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  background: rgba(8, 10, 14, 0.78);
-  color: #d7dee7;
+.landing-bento-flow,
+.landing-bento-facts {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.landing-bento-mock strong {
+.landing-bento-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.landing-bento-flow li,
+.landing-bento-facts li {
+  display: grid;
+  gap: 12px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--landing-line);
+}
+
+.landing-bento-flow li {
+  grid-template-columns: 28px 1fr;
+  padding-top: 16px;
+}
+
+.landing-bento-flow span {
+  color: var(--landing-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.landing-bento-flow strong,
+.landing-bento-facts strong {
   display: block;
-  margin: 6px 0 10px;
-  color: #fff;
-  font-size: 28px;
-  letter-spacing: -0.04em;
+  margin-bottom: 4px;
+  color: var(--landing-ink);
+  font-size: 15px;
+}
+
+.landing-bento-flow p,
+.landing-bento-facts p {
+  margin: 0;
+  color: var(--landing-body);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .landing-bento-mock-kicker {
-  color: #8b98a9;
+  color: var(--landing-muted);
   font-size: 12px;
-}
-
-.landing-bento-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 13px;
 }
 
 .landing-steps {
@@ -438,33 +445,34 @@
   grid-template-columns: 36px 1fr;
   gap: 12px;
   padding: 16px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--landing-line);
 }
 
 .landing-step-list span {
-  color: #8b98a9;
+  color: var(--landing-muted);
   font-size: 13px;
   font-weight: 700;
 }
 
 .landing-step-list h3 {
   margin: 0 0 4px;
-  color: #fff;
+  color: var(--landing-ink);
   font-size: 18px;
 }
 
 .landing-step-list p {
   margin: 0;
-  color: #9aa6b4;
+  color: var(--landing-body);
   font-size: 14px;
   line-height: 1.55;
 }
 
 .landing-scene {
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--landing-line);
   border-radius: 24px;
-  background: #10141b;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(13, 27, 42, 0.08);
 }
 
 .landing-scene-bar {
@@ -472,8 +480,8 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: #8b98a9;
+  border-bottom: 1px solid var(--landing-line);
+  color: var(--landing-muted);
   font-size: 12px;
 }
 
@@ -481,7 +489,7 @@
   margin: 0;
   padding: 18px;
   overflow: auto;
-  color: #d7dee7;
+  color: var(--landing-ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 13px;
   line-height: 1.7;
@@ -497,20 +505,20 @@
 .landing-scene-card {
   padding: 16px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--landing-warm);
 }
 
 .landing-scene-card strong {
   display: block;
   margin: 6px 0;
-  color: #fff;
+  color: var(--landing-ink);
   font-size: 22px;
   letter-spacing: -0.03em;
 }
 
 .landing-scene-card p {
   margin: 0;
-  color: #9aa6b4;
+  color: var(--landing-body);
   font-size: 13px;
 }
 
@@ -587,7 +595,7 @@
 .landing-cta h2 {
   max-width: 16ch;
   margin: 0 auto 16px;
-  color: #fff;
+  color: var(--landing-ink);
   font-size: clamp(30px, 4.4vw, 52px);
   letter-spacing: -0.045em;
   line-height: 1.04;
@@ -681,8 +689,12 @@
   }
 
   .landing-bento-buy {
-    grid-row: auto;
-    min-height: 0;
+    grid-column: auto;
+  }
+
+  .landing-bento-flow {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .landing-individuals-copy {

@@ -18,7 +18,7 @@ export function FaqSection() {
 
 export function ClosingCtaSection() {
   return (
-    <section className="landing-cta landing-dark">
+    <section className="landing-cta landing-section-warm">
       <h2>Run the sandbox IDR and XLM corridor.</h2>
       <p className="landing-section-lead">
         Try the Individuals widget, or create an account and open a test key.

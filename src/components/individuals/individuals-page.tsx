@@ -45,7 +45,7 @@ export function IndividualsPage() {
           <RampWidget />
         </div>
 
-        <section className="landing-dark">
+        <section className="landing-feature landing-feature-follow">
           <div className="landing-wrap landing-steps">
             <div>
               <h2>Buy in three steps.</h2>
