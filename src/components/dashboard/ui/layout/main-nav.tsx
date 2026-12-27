@@ -75,7 +75,7 @@ export function MainNav({
 
   return (
     <div
-      className="min-h-screen w-full lg:grid lg:grid-cols-[min-content_minmax(0,1fr)]"
+      className="min-h-screen w-full bg-[#f4f4f5] lg:grid lg:grid-cols-[min-content_minmax(0,1fr)]"
       style={
         hasTopBanner
           ? ({
@@ -96,7 +96,7 @@ export function MainNav({
             "lg:h-[calc(100dvh-var(--dashboard-top-banner-height))] lg:top-[var(--dashboard-top-banner-height)]",
         )}
       >
-        <div className="h-full w-min max-w-full bg-primary">
+        <div className="h-full w-min max-w-full bg-[#f4f4f5]">
           <Sidebar />
         </div>
       </div>
@@ -117,7 +117,7 @@ export function MainNav({
         >
           <div
             className={cn(
-              "relative h-full w-min max-w-[85vw] bg-primary",
+              "relative h-full w-min max-w-[85vw] bg-[#f4f4f5]",
               hasTopBanner
                 ? "h-[calc(100dvh-var(--dashboard-top-banner-height))]"
                 : "h-dvh",
@@ -132,7 +132,7 @@ export function MainNav({
       <div
         className={cn(
           "min-w-0 w-full lg:col-start-2",
-          "bg-neutral-200 pb-[var(--page-bottom-margin)] pt-[var(--page-top-margin)] [--page-bottom-margin:0px] [--page-top-margin:0px] lg:pb-2 lg:pr-2 lg:[--page-bottom-margin:0.5rem] lg:[--page-top-margin:0.5rem]",
+          "bg-[#f4f4f5] lg:py-2 lg:pr-2",
           hasTopBanner
             ? "h-[calc(100vh-var(--dashboard-top-banner-height))]"
             : "min-h-dvh h-dvh",
@@ -141,7 +141,7 @@ export function MainNav({
       >
         <div
           id={DUB_DASHBOARD_MAIN_SCROLL_ID}
-          className="relative h-full overflow-y-auto bg-neutral-100 pt-px lg:rounded-xl lg:bg-white"
+          className="relative h-full overflow-y-auto bg-white lg:rounded-xl lg:border lg:border-neutral-200/80 lg:shadow-[0_1px_2px_rgba(15,15,20,0.04)]"
         >
           <SideNavContext.Provider value={{ isOpen, setIsOpen }}>
             {children}

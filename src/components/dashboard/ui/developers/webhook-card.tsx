@@ -60,7 +60,7 @@ export function WebhookCard({
   return (
     <Link
       href={`/dashboard/developers/webhooks/${endpoint.id}`}
-      className="relative block rounded-xl border border-neutral-200 bg-white px-5 py-4 transition hover:border-neutral-300"
+      className="relative block rounded-lg border border-neutral-200 bg-white px-4 py-3.5 transition hover:border-neutral-300 hover:bg-neutral-50/60"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-x-3">

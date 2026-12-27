@@ -82,7 +82,7 @@ export function AnalyticsCard<T extends string>({
       </Modal>
       <div
         className={cn(
-          "group relative z-0 h-[400px] overflow-hidden rounded-lg border border-neutral-200 bg-white sm:rounded-xl",
+          "group relative z-0 h-[360px] overflow-hidden rounded-lg border border-neutral-200 bg-white",
           className,
         )}
       >

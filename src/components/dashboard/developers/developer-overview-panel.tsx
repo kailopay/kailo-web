@@ -36,10 +36,10 @@ export function DeveloperOverviewPanel() {
 
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-semibold text-neutral-900">Recent orders</h2>
+          <h2 className="text-[13px] font-semibold text-neutral-900">Recent orders</h2>
           <Link
             href="/dashboard/developers/orders"
-            className="text-sm font-medium text-neutral-600 underline"
+            className="text-[13px] font-medium text-neutral-500 hover:text-neutral-900"
           >
             View all
           </Link>

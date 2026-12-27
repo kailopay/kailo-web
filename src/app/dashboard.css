@@ -20,36 +20,36 @@ body {
     --primary-hover: var(--brand-primary-hover);
     --primary-foreground: var(--brand-primary-foreground);
 
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --background: #f4f4f5;
+    --foreground: #171717;
+    --card: #ffffff;
+    --card-foreground: #171717;
+    --popover: #ffffff;
+    --popover-foreground: #171717;
+    --secondary: #f4f4f5;
+    --secondary-foreground: #171717;
+    --muted: #f4f4f5;
+    --muted-foreground: #737373;
+    --accent: #ececee;
+    --accent-foreground: #171717;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: var(--primary);
+    --border: #e5e5e5;
+    --input: #e5e5e5;
+    --ring: #171717;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: var(--primary);
+    --radius: 0.5rem;
+    --sidebar: #f4f4f5;
+    --sidebar-foreground: #171717;
+    --sidebar-primary: #171717;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #ececee;
+    --sidebar-accent-foreground: #171717;
+    --sidebar-border: #e5e5e5;
+    --sidebar-ring: #171717;
     --sandbox-banner: #0f3359;
     --sandbox-banner-border: #0a2644;
     --sandbox-banner-foreground: #ffffff;
@@ -205,22 +205,29 @@ body > div:has(.stellar-wallets-kit) {
   z-index: 9999 !important;
 }
 
-/* Primary buttons — @dub/ui + shadcn dashboard button */
+/* Primary buttons — Linear-style near-black actions on the dashboard */
 button.border-primary.bg-primary.text-primary-foreground:not(:disabled),
 [data-slot="button"]:not(:disabled).bg-primary {
-  border-color: var(--primary) !important;
-  background-color: var(--primary) !important;
-  color: var(--primary-foreground) !important;
+  border-color: #171717 !important;
+  background-color: #171717 !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
 }
 
 button.border-primary.bg-primary.text-primary-foreground:not(:disabled):hover,
 [data-slot="button"]:not(:disabled).bg-primary:hover {
-  background-color: var(--primary-hover) !important;
+  background-color: #2a2a2a !important;
 }
 
 button.border-primary.bg-primary.text-primary-foreground:not(:disabled):hover,
 button.border-primary.bg-primary:not(:disabled):hover {
-  --tw-ring-color: color-mix(in srgb, var(--primary) 20%, transparent) !important;
+  --tw-ring-color: color-mix(in srgb, #171717 16%, transparent) !important;
+}
+
+button.border-border-subtle.bg-bg-default,
+button.border-neutral-200.bg-white {
+  border-radius: 6px;
 }
 
 /* Links / text actions using primary token */
