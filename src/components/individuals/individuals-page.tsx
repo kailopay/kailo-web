@@ -1,3 +1,5 @@
+import { LandingAmbient } from "../marketing/landing-ambient";
+import { LandingReveal } from "../marketing/landing-reveal";
 import { SiteFooter } from "../marketing/site-footer";
 import { SiteHeader } from "../marketing/site-header";
 import { RampWidget } from "./ramp-widget";
@@ -24,10 +26,11 @@ const buySteps = [
 export function IndividualsPage() {
   return (
     <div className="landing-root flex min-h-screen flex-col antialiased [text-wrap:pretty]">
+      <LandingAmbient />
       <SiteHeader />
       <main>
         <div className="landing-individuals individuals-ramp-main">
-          <div className="landing-individuals-copy">
+          <div className="landing-individuals-copy landing-hero-enter">
             <div className="landing-kicker">
               <span className="landing-kicker-dot" />
               Sandbox · Stellar Testnet
@@ -42,10 +45,13 @@ export function IndividualsPage() {
             <div className="landing-orb landing-orb-one" />
             <div className="landing-orb landing-orb-two" />
           </div>
-          <RampWidget />
+          <div className="landing-individuals-widget landing-hero-enter landing-hero-enter-delay-2">
+            <RampWidget />
+          </div>
         </div>
 
-        <section className="landing-feature landing-feature-follow">
+        <LandingReveal>
+          <section className="landing-feature landing-feature-follow">
           <div className="landing-wrap landing-steps">
             <div>
               <h2>Buy in three steps.</h2>
@@ -89,7 +95,8 @@ export function IndividualsPage() {
               </div>
             </div>
           </div>
-        </section>
+          </section>
+        </LandingReveal>
       </main>
       <SiteFooter />
     </div>

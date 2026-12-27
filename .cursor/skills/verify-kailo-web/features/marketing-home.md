@@ -21,7 +21,7 @@ Preconditions:
 - The web app is healthy at `http://127.0.0.1:3000`.
 - `.cursor/skills/verify-kailo-web/scripts/doctor.sh` reports ready.
 
-- **Open home.** Visit the landing page. Run `cd e2e && npx playwright test tests/marketing.spec.ts -g "business landing"`. The banner link `KailoPay home` and the heading `IDR to XLM, the way Indonesia already pays.` are visible, with `Business`, `Individuals`, and `Get Started`.
+- **Open home.** Visit the landing page. Run `cd e2e && npx playwright test tests/marketing.spec.ts -g "business landing"`. The banner link `KailoPay home` and the heading `The IDR and XLM corridor, in one order.` are visible, with `Business`, `Individuals`, and `Get Started`.
 - **Open Individuals.** Choose `Individuals`. Run `cd e2e && npx playwright test tests/marketing.spec.ts -g "Individuals tab"`. The URL is `/individuals` and the heading `Buy XLM` is visible.
 - **Open registration.** Choose `Get Started`. Run `cd e2e && npx playwright test tests/marketing.spec.ts -g "Get Started"`. The URL includes `/register` and `Create account` is visible.
 - **Proof.** Run `cd e2e && npx playwright test tests/marketing.spec.ts`. Keep the screenshots showing the KailoPay logo and the landing headline.

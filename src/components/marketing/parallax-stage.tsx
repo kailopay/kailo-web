@@ -61,7 +61,7 @@ export function ParallaxStage({ children, className }: ParallaxStageProps) {
   }, []);
 
   return (
-    <div ref={ref} className={className ? `landing-stage ${className}` : "landing-stage"}>
+    <div ref={ref} className={className ?? "landing-stage"}>
       {children}
     </div>
   );

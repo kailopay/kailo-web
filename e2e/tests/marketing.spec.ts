@@ -7,7 +7,7 @@ test.describe('marketing home', () => {
     await expect(page.getByRole('banner').getByRole('link', { name: 'KailoPay home' })).toBeVisible();
     await expect(
       page.getByRole('heading', {
-        name: 'IDR to XLM, the way Indonesia already pays.',
+        name: 'The IDR and XLM corridor, in one order.',
       }),
     ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Business' })).toBeVisible();

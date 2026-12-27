@@ -38,6 +38,11 @@ export function ProductBentoSection() {
                 </div>
               </li>
             </ol>
+            <div className="landing-bento-rail" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
           </article>
 
           <article className="landing-bento-tile landing-bento-sell">
