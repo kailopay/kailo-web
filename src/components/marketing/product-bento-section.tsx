@@ -1,3 +1,5 @@
+import { BuyRoadmap } from "./buy-roadmap";
+
 export function ProductBentoSection() {
   return (
     <section className="landing-feature">
@@ -9,40 +11,13 @@ export function ProductBentoSection() {
         </p>
         <div className="landing-bento">
           <article className="landing-bento-tile landing-bento-buy">
-            <div className="landing-bento-kicker">Buy</div>
+            <div className="landing-bento-kicker">Buy · Sandbox · Stellar Testnet</div>
             <h3>Pay in Rupiah, receive XLM.</h3>
             <p>
-              The quote locks the rate. Checkout stays on sandbox QRIS or bank
-              transfer. XLM is released only after that payment confirms.
+              Follow the buy path from a locked quote to sandbox checkout, then
+              to XLM on Stellar testnet.
             </p>
-            <ol className="landing-bento-flow">
-              <li>
-                <span>01</span>
-                <div>
-                  <strong>Lock a quote</strong>
-                  <p>Enter an IDR amount and review the XLM you will receive.</p>
-                </div>
-              </li>
-              <li>
-                <span>02</span>
-                <div>
-                  <strong>Pay on sandbox checkout</strong>
-                  <p>Use QRIS or a virtual account. No real Rupiah moves.</p>
-                </div>
-              </li>
-              <li>
-                <span>03</span>
-                <div>
-                  <strong>Receive on Stellar testnet</strong>
-                  <p>XLM arrives on the testnet account you provide.</p>
-                </div>
-              </li>
-            </ol>
-            <div className="landing-bento-rail" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
+            <BuyRoadmap />
           </article>
 
           <article className="landing-bento-tile landing-bento-sell">

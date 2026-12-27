@@ -1,10 +1,10 @@
 .landing-root {
-  --landing-paper: #fbfbfa;
+  --landing-paper: #ffffff;
   --landing-ink: #0d1b2a;
   --landing-body: #5a6675;
   --landing-muted: #8b98a9;
   --landing-line: rgba(13, 27, 42, 0.08);
-  --landing-warm: #f4f4f1;
+  --landing-warm: #ffffff;
   --font-display: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   position: relative;
   isolation: isolate;
@@ -85,7 +85,7 @@
   top: 0;
   z-index: 30;
   border-bottom: 1px solid var(--landing-line);
-  background: rgba(251, 251, 250, 0.86);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(18px);
 }
 
@@ -171,10 +171,7 @@
   overflow: hidden;
   border: 1px solid var(--landing-line);
   border-radius: 32px;
-  background:
-    radial-gradient(circle at 16% 18%, #dfe7ff 0, transparent 40%),
-    radial-gradient(circle at 86% 8%, #f3e8d8 0, transparent 34%),
-    linear-gradient(#eef2f7, #f7f4ee);
+  background: #fff;
 }
 
 .landing-hero-glow {
@@ -896,7 +893,7 @@
 }
 
 .landing-section-warm {
-  background: var(--landing-warm);
+  background: #fff;
 }
 
 .landing-wrap {
@@ -941,13 +938,13 @@
 
 .landing-feature {
   padding: 88px 24px;
-  background: var(--landing-warm);
+  background: #fff;
   color: var(--landing-body);
 }
 
 .landing-feature-follow {
   padding-top: 24px;
-  background: var(--landing-paper);
+  background: #fff;
 }
 
 .landing-feature h2 {
@@ -981,15 +978,12 @@
 
 .landing-bento-buy {
   grid-column: 1 / -1;
-  background: #f7f8ff;
+  background: #fff;
 }
 
-.landing-bento-sell {
-  background: #fbf8ff;
-}
-
+.landing-bento-sell,
 .landing-bento-api {
-  background: #f6fbf8;
+  background: #fff;
 }
 
 .landing-bento-kicker {
@@ -1105,6 +1099,190 @@
   font-size: 12px;
 }
 
+.landing-roadmap {
+  display: grid;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.landing-roadmap-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  position: relative;
+}
+
+.landing-roadmap-track::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: var(--landing-line);
+}
+
+.landing-roadmap-stop {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--landing-body);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.landing-roadmap-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--landing-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--landing-muted);
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.landing-roadmap-stop strong {
+  color: var(--landing-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.landing-roadmap-stop.is-reached .landing-roadmap-node,
+.landing-roadmap-stop.is-active .landing-roadmap-node {
+  border-color: #5b5ef4;
+  color: #5b5ef4;
+}
+
+.landing-roadmap-stop.is-active .landing-roadmap-node {
+  background: #5b5ef4;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(91, 94, 244, 0.22);
+  transform: scale(1.06);
+}
+
+.landing-roadmap-panel {
+  padding: 22px;
+  border: 1px solid var(--landing-line);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.landing-roadmap-panel h4 {
+  margin: 8px 0 8px;
+  color: var(--landing-ink);
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.landing-roadmap-panel p {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--landing-body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.landing-roadmap-flow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.landing-roadmap-flow div {
+  min-width: 0;
+  flex: 1;
+  padding: 14px 16px;
+  border: 1px solid var(--landing-line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.landing-roadmap-flow span {
+  display: block;
+  color: var(--landing-muted);
+  font-size: 12px;
+}
+
+.landing-roadmap-flow strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--landing-ink);
+  font-size: 18px;
+}
+
+.landing-roadmap-arrow {
+  color: #5b5ef4 !important;
+  font-size: 22px !important;
+  font-weight: 700;
+}
+
+.landing-roadmap-note {
+  margin-top: 14px !important;
+  color: var(--landing-muted) !important;
+  font-size: 13px !important;
+}
+
+.landing-step-picker li {
+  display: block;
+  padding: 0;
+}
+
+.landing-step-picker button {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.landing-step-picker li.is-active,
+.landing-step-picker button.is-active h3 {
+  color: var(--landing-ink);
+}
+
+.landing-step-picker button.is-active span {
+  color: #5b5ef4;
+}
+
+.landing-scene-body {
+  padding: 22px 18px 24px;
+}
+
+.landing-scene-body strong {
+  display: block;
+  margin: 8px 0;
+  color: var(--landing-ink);
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+
+.landing-scene-body p {
+  margin: 0;
+  color: var(--landing-body);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.landing-scene-grid-follow {
+  padding-top: 18px;
+}
+
 .landing-steps {
   display: grid;
   grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.15fr);
@@ -1124,6 +1302,11 @@
   gap: 12px;
   padding: 16px 0;
   border-top: 1px solid var(--landing-line);
+}
+
+.landing-step-list.landing-step-picker li {
+  display: block;
+  padding: 0;
 }
 
 .landing-step-list span {
@@ -1182,8 +1365,9 @@
 
 .landing-scene-card {
   padding: 16px;
+  border: 1px solid var(--landing-line);
   border-radius: 16px;
-  background: var(--landing-warm);
+  background: #fff;
 }
 
 .landing-scene-card strong {
@@ -1396,9 +1580,32 @@
     grid-column: auto;
   }
 
-  .landing-bento-flow {
+  .landing-bento-flow,
+  .landing-roadmap-track {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .landing-roadmap-track::before {
+    top: 18px;
+    bottom: 18px;
+    left: 21px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .landing-roadmap-stop {
+    grid-template-columns: 44px 1fr;
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+    padding: 8px 0;
+  }
+
+  .landing-roadmap-flow {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .landing-individuals-copy {

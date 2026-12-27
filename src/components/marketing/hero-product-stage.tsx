@@ -85,9 +85,6 @@ export function HeroProductStage() {
 
   return (
     <ParallaxStage className="landing-hero-stage">
-      <div className="landing-orb landing-orb-one" />
-      <div className="landing-orb landing-orb-two" />
-      <div className="landing-hero-glow" aria-hidden="true" />
       <div className="landing-hero-beam" aria-hidden="true" />
 
       <form

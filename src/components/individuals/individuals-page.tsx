@@ -1,4 +1,3 @@
-import { LandingAmbient } from "../marketing/landing-ambient";
 import { LandingReveal } from "../marketing/landing-reveal";
 import { SiteFooter } from "../marketing/site-footer";
 import { SiteHeader } from "../marketing/site-header";
@@ -26,7 +25,6 @@ const buySteps = [
 export function IndividualsPage() {
   return (
     <div className="landing-root flex min-h-screen flex-col antialiased [text-wrap:pretty]">
-      <LandingAmbient />
       <SiteHeader />
       <main>
         <div className="landing-individuals individuals-ramp-main">
@@ -40,10 +38,6 @@ export function IndividualsPage() {
               Get a live quote, then continue with QRIS or bank transfer. No
               real IDR moves in this sandbox.
             </p>
-          </div>
-          <div className="landing-individuals-glow" aria-hidden="true">
-            <div className="landing-orb landing-orb-one" />
-            <div className="landing-orb landing-orb-two" />
           </div>
           <div className="landing-individuals-widget landing-hero-enter landing-hero-enter-delay-2">
             <RampWidget />
