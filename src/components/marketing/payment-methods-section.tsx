@@ -1,7 +1,6 @@
 import { paymentMethodLogos, type PaymentMethodLogo } from "@/content/landing";
 
 import { MarqueeRow } from "../ui/marquee-row";
-import { MarketingContainer } from "../ui/marketing-container";
 
 function PaymentLogo({ name, src }: { name: string; src: string }) {
   return (
@@ -35,19 +34,18 @@ const secondaryRowLogos = rotateLogos(
 
 export function PaymentMethodsSection() {
   return (
-    <section className="overflow-hidden border-y border-ink/[0.07] bg-paper-warm-2 pb-[52px] pt-14">
-      <MarketingContainer className="mb-10 px-8 text-center md:text-left">
-        <h2 className="mx-auto mb-3 max-w-[22ch] font-display text-[clamp(22px,2.4vw,30px)] font-bold leading-[1.15] tracking-[-0.02em] text-ink [font-stretch:108%] md:mx-0">
-          One integration, 30+ Indonesian payment methods
-        </h2>
-        <p className="mx-auto m-0 max-w-[52ch] text-[15px] leading-[1.6] text-ink-body md:mx-0">
-          The same rails Indonesians already use: QRIS, bank transfer, and
-          e-wallets, for on-ramp and off-ramp between IDR and XLM on Stellar.
+    <section className="landing-section landing-section-warm" style={{ paddingTop: 56, paddingBottom: 52 }}>
+      <div className="landing-wrap">
+        <h2>One integration, 30+ Indonesian payment methods</h2>
+        <p className="landing-section-lead">
+          QRIS, bank transfer, and e-wallets for on-ramp and off-ramp between
+          IDR and XLM on Stellar.
         </p>
-      </MarketingContainer>
+      </div>
 
       <div
         style={{
+          overflow: "hidden",
           maskImage:
             "linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)",
           WebkitMaskImage:
@@ -62,12 +60,6 @@ export function PaymentMethodsSection() {
           {renderLogos(secondaryRowLogos)}
         </MarqueeRow>
       </div>
-
-      <MarketingContainer className="mt-9 px-8 text-center md:text-left">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A94A3]">
-          30+ Indonesian payment methods
-        </span>
-      </MarketingContainer>
     </section>
   );
 }

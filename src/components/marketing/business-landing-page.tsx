@@ -11,20 +11,18 @@ import { WhatYouCanBuildSection } from "./what-you-can-build-section";
 
 export function BusinessLandingPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-paper text-ink-body antialiased [text-wrap:pretty]">
+    <div className="landing-root flex min-h-screen flex-col antialiased [text-wrap:pretty]">
       <SiteHeader />
       <main className="flex-grow">
-        <div className="bg-paper">
-          <HeroSection />
-          <PaymentMethodsSection />
-          <WhatYouCanBuildSection />
-          <FasterPayoutsSection />
-          <DeveloperSection />
-          <SecuritySection />
-          <CoverageSection />
-          <FaqSection />
-          <ClosingCtaSection />
-        </div>
+        <HeroSection />
+        <PaymentMethodsSection />
+        <WhatYouCanBuildSection />
+        <FasterPayoutsSection />
+        <DeveloperSection />
+        <SecuritySection />
+        <CoverageSection />
+        <FaqSection />
+        <ClosingCtaSection />
       </main>
       <SiteFooter />
     </div>

@@ -64,7 +64,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-ink/[0.09] bg-paper/[0.88] backdrop-blur-[24px]">
+    <header className="landing-header sticky top-0 z-30 border-b border-ink/[0.09] bg-paper/[0.88] backdrop-blur-[24px]">
       <div className="mx-auto flex max-w-[1240px] items-center gap-6 px-8 py-4">
         <BrandLogo />
 

@@ -41,18 +41,18 @@ function SocialIcon({ icon }: { icon: (typeof socialLinks)[number]["icon"] }) {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/[0.07] bg-ground-deep px-8 pb-11 pt-[60px]">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap gap-14">
+    <footer className="landing-footer">
+      <div className="landing-footer-grid">
         <div className="min-w-[200px] flex-[1_1_220px]">
-          <BrandLogo variant="light" className="mb-4" />
-          <p className="mb-[22px] max-w-[30ch] text-[12.5px] leading-[1.7] text-ink-muted">
+          <BrandLogo className="mb-4" />
+          <p className="mb-[22px] max-w-[30ch] text-[12.5px] leading-[1.7] text-ink-body">
             Indonesia-first on-ramp and off-ramp infrastructure for Stellar
           </p>
           <div className="flex flex-wrap gap-2.5">
             {socialLinks.map((social) => {
               const enabled = isMarketingLinkEnabled(social.href);
               const className =
-                "flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/[0.06] text-ink-muted transition-colors hover:bg-white/[0.13] hover:text-white";
+                "flex h-[34px] w-[34px] items-center justify-center rounded-full bg-paper-warm-2 text-ink-body transition-colors hover:text-ink";
 
               const icon = (
                 <svg
@@ -72,7 +72,7 @@ export function SiteFooter() {
                     key={social.label}
                     aria-label={social.label}
                     aria-disabled="true"
-                    className={cn(className, disabledMarketingLinkClass, "hover:bg-white/[0.06] hover:text-ink-muted")}
+                    className={cn(className, disabledMarketingLinkClass)}
                   >
                     {icon}
                   </span>
@@ -98,7 +98,7 @@ export function SiteFooter() {
         <div className="grid flex-[2_1_480px] grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-8">
           {footerColumns.map((column) => (
             <div key={column.title}>
-              <div className="mb-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+              <div className="mb-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted-light">
                 {column.title}
               </div>
               <div className="flex flex-col gap-[11px] text-[13px]">
@@ -106,7 +106,7 @@ export function SiteFooter() {
                   <MarketingNavLink
                     key={link.label}
                     link={link}
-                    className="text-ink-footer transition-colors hover:text-white"
+                    className="text-ink-body transition-colors hover:text-ink"
                   />
                 ))}
               </div>
@@ -115,8 +115,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="mx-auto mt-11 max-w-[1240px] border-t border-white/[0.07] pt-[26px]">
-        <p className="m-0 text-[11.5px] leading-[1.8] text-[#4E5A6B]">
+      <div className="mx-auto mt-11 max-w-[1040px] border-t border-ink/[0.08] pt-[26px]">
+        <p className="m-0 text-[11.5px] leading-[1.8] text-ink-muted">
           © 2026 kailopay.com
         </p>
       </div>
