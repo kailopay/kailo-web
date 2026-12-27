@@ -11,13 +11,13 @@ test.describe('marketing home', () => {
       }),
     ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Business' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Individuals' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Get Started' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Individuals', exact: true })).toBeVisible();
+    await expect(page.getByRole('banner').getByRole('link', { name: 'Get Started' })).toBeVisible();
   });
 
   test('Individuals tab opens the buy and sell widget', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('link', { name: 'Individuals' }).click();
+    await page.getByRole('link', { name: 'Individuals', exact: true }).click();
 
     await expect(page).toHaveURL(/\/individuals$/);
     await expect(page.getByRole('heading', { name: 'Buy XLM' })).toBeVisible();
@@ -26,7 +26,7 @@ test.describe('marketing home', () => {
 
   test('Get Started opens account registration', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('link', { name: 'Get Started' }).click();
+    await page.getByRole('banner').getByRole('link', { name: 'Get Started' }).click();
 
     await expect(page).toHaveURL(/\/register/);
     await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
