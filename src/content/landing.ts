@@ -16,12 +16,6 @@ export type FaqItem = {
   defaultOpen?: boolean;
 };
 
-export type StatItem = {
-  value: string;
-  label: string;
-  className?: string;
-};
-
 export type FooterColumn = {
   title: string;
   links: NavLink[];
@@ -96,124 +90,71 @@ export const resourcesDropdown: NavDropdown = {
   ],
 };
 
-export type PaymentMethodLogo = {
-  name: string;
-  src: string;
-};
-
-/** Indonesia payment channels from Xendit (assets.xendit.co/payment-session/logos). */
-export const paymentMethodLogos: readonly PaymentMethodLogo[] = [
-  { name: "QRIS", src: "/marketing/payment-channels/qris.svg" },
-  { name: "GoPay", src: "/marketing/payment-channels/gopay.svg" },
-  { name: "OVO", src: "/marketing/payment-channels/ovo.svg" },
-  { name: "DANA", src: "/marketing/payment-channels/dana.svg" },
-  { name: "ShopeePay", src: "/marketing/payment-channels/shopeepay.svg" },
-  { name: "LinkAja", src: "/marketing/payment-channels/linkaja.svg" },
-  { name: "Jenius Pay", src: "/marketing/payment-channels/jeniuspay.svg" },
-  { name: "BCA Virtual Account", src: "/marketing/payment-channels/bca_virtual_account.svg" },
-  { name: "BRI Virtual Account", src: "/marketing/payment-channels/bri_virtual_account.svg" },
-  { name: "BNI Virtual Account", src: "/marketing/payment-channels/bni_virtual_account.svg" },
-  { name: "Mandiri Virtual Account", src: "/marketing/payment-channels/mandiri_virtual_account.svg" },
-  { name: "Permata Virtual Account", src: "/marketing/payment-channels/permata_virtual_account.svg" },
-  { name: "CIMB Virtual Account", src: "/marketing/payment-channels/cimb_virtual_account.svg" },
-  { name: "BSI Virtual Account", src: "/marketing/payment-channels/bsi_virtual_account.svg" },
-  { name: "BJB Virtual Account", src: "/marketing/payment-channels/bjb_virtual_account.svg" },
-  { name: "BNC Virtual Account", src: "/marketing/payment-channels/bnc_virtual_account.svg" },
-  { name: "BSS Virtual Account", src: "/marketing/payment-channels/bss_virtual_account.svg" },
-  { name: "Hana Virtual Account", src: "/marketing/payment-channels/hana_virtual_account.svg" },
-  { name: "Muamalat Virtual Account", src: "/marketing/payment-channels/muamalat_virtual_account.svg" },
-  { name: "BRI Direct Debit", src: "/marketing/payment-channels/bri_direct_debit.svg" },
-  { name: "Indomaret", src: "/marketing/payment-channels/indomaret.svg" },
-  { name: "Alfamart", src: "/marketing/payment-channels/alfamart.svg" },
-  { name: "Akulaku", src: "/marketing/payment-channels/akulaku.svg" },
-  { name: "Kredivo", src: "/marketing/payment-channels/kredivo.svg" },
-  { name: "Indodana", src: "/marketing/payment-channels/indodana.svg" },
-  { name: "Atome", src: "/marketing/payment-channels/atome.svg" },
-  { name: "AstraPay", src: "/marketing/payment-channels/astrapay.svg" },
-  { name: "Nex Cash", src: "/marketing/payment-channels/nexcash.svg" },
-  { name: "GoPay Recurring", src: "/marketing/payment-channels/gopay_recurring.svg" },
-];
-
 export const securityFeatures = [
   {
-    title: "Sandbox-first by design",
+    title: "Sandbox checkout",
     description:
-      "Every flow runs on Stellar testnet with Xendit sandbox checkout. No real IDR moves in this release.",
+      "Buy orders open hosted sandbox checkout. Payment callbacks are verified before XLM is released.",
   },
   {
-    title: "Verified checkout",
+    title: "Stellar testnet hashes",
     description:
-      "Payments are confirmed through a real payment gateway integration before XLM is released on-chain.",
+      "Completed on-chain steps store a testnet transaction hash on the order.",
   },
   {
-    title: "KYC-ready flows",
+    title: "Exact sell deposits",
     description:
-      "Identity checks can gate on-ramp and off-ramp before a user completes their first order.",
+      "A sell completes only after the exact XLM amount, account, and network are verified.",
   },
   {
-    title: "Non-custodial by default",
+    title: "No real IDR",
     description:
-      "Users keep control of their Stellar keys. KailoPay orchestrates payment and settlement, not custody.",
+      "Sandbox payouts record a reference. This release does not move real Rupiah.",
   },
 ] as const;
-
-export const coverageStats: StatItem[] = [
-  { value: "50M+", label: "QRIS merchants nationwide", className: "md:pl-0" },
-  { value: "30+", label: "Indonesian payment channels", className: "border-l" },
-  {
-    value: "270M+",
-    label: "Indonesians on local payment rails",
-    className: "border-t md:border-t-0 md:border-l",
-  },
-  {
-    value: "< 3s",
-    label: "to open checkout with a locked quote",
-    className: "border-l border-t md:border-t-0",
-  },
-];
 
 export const faqItems: FaqItem[] = [
   {
     question: "What is KailoPay?",
     answer:
-      "KailoPay is an Indonesia-first on-ramp and off-ramp for Stellar. It lets users and developers move between Rupiah (IDR) and XLM using QRIS, bank transfer, and e-wallets.",
+      "KailoPay is an Indonesia-first on-ramp and off-ramp for Stellar. Users buy XLM with Rupiah, or sell XLM back to IDR, through a quote, checkout or deposit, and a testnet transfer.",
     defaultOpen: true,
   },
   {
     question: "Is this production-ready?",
     answer:
-      "Not yet. The current release is a sandbox platform on Stellar testnet with Xendit sandbox checkout. No real IDR is settled in this phase.",
+      "Not yet. The current release is a sandbox platform on Stellar testnet with sandbox checkout. No real IDR is settled in this phase.",
     defaultOpen: true,
   },
   {
-    question: "What is live today?",
+    question: "How does a buy work?",
     answer:
-      "A user-facing web app and public REST API for IDR→XLM and XLM→IDR flows, QRIS and BRI virtual account checkout in sandbox, order status polling, and developer API keys.",
+      "Lock a quote, create an order with a Stellar testnet account, pay with QRIS or bank transfer on hosted sandbox checkout, then receive XLM after the payment is confirmed.",
+  },
+  {
+    question: "How does a sell work?",
+    answer:
+      "Create a sell order, send the exact XLM amount to the deposit account, and wait for verification, retirement, and a sandbox IDR payout. No real Rupiah is transferred.",
   },
   {
     question: "Who is this for?",
     answer:
-      "Indonesian fintechs, wallets, remittance apps, and crypto products whose users need to buy or sell on Stellar with familiar local payment methods.",
+      "People who want to try the Individuals buy and sell widget, and developers who want to run the same corridor from a test API key.",
   },
   {
-    question: "How is this different from Transak or MoonPay?",
+    question: "What can a developer integrate?",
     answer:
-      "KailoPay is Stellar-native with full on-ramp and off-ramp flows, built around how Indonesians already pay: QRIS, bank transfer, and e-wallets, not card-first global ramps.",
-  },
-  {
-    question: "Is it custodial?",
-    answer:
-      "No. Users control their own Stellar keys. KailoPay orchestrates payment checkout and on-chain settlement; it does not hold user funds.",
+      "Quotes, on-ramp and off-ramp orders, order status, test API keys, and signed webhooks. The Individuals app uses the same order flow with a signed-in session.",
   },
   {
     question: "Which payment methods are supported?",
     answer:
-      "The sandbox supports 30+ Indonesian channels through Xendit, including QRIS, major bank virtual accounts, GoPay, OVO, DANA, ShopeePay, LinkAja, and retail outlets like Indomaret and Alfamart.",
+      "Sandbox checkout supports QRIS and bank transfer. Hosted checkout can also show other channels activated for the sandbox merchant account.",
   },
   {
     question: "How do I get started?",
     answer:
-      "Book a demo or try the sandbox app and API documentation. We are onboarding partners building for the Indonesian Stellar corridor.",
+      "Try Individuals to walk a buy or sell, or create an account and open the developer dashboard for a test key.",
   },
 ];
 

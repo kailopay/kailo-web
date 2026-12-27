@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 
 import {
   audienceTabs,
+  isMarketingLinkEnabled,
   mainNavDropdowns,
   mainNavLinks,
   resourcesDropdown,
@@ -44,6 +45,21 @@ function MobileNavSection({
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const visibleDropdowns = mainNavDropdowns
+    .map((dropdown) => ({
+      ...dropdown,
+      items: dropdown.items.filter((item) => isMarketingLinkEnabled(item.href)),
+    }))
+    .filter((dropdown) => dropdown.items.length > 0);
+  const visibleNavLinks = mainNavLinks.filter((link) =>
+    isMarketingLinkEnabled(link.href),
+  );
+  const visibleResources = {
+    ...resourcesDropdown,
+    items: resourcesDropdown.items.filter((item) =>
+      isMarketingLinkEnabled(item.href),
+    ),
+  };
 
   function isAudienceTabActive(href: string) {
     if (href === "/individuals") {
@@ -86,23 +102,27 @@ export function SiteHeader() {
           ))}
         </div>
 
-        <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
-          {mainNavDropdowns.map((dropdown) => (
-            <NavDropdownMenu key={dropdown.label} dropdown={dropdown} />
-          ))}
-          {mainNavLinks.map((link) => (
-            <MarketingNavLink
-              key={link.label}
-              link={link}
-              className="text-ink-body transition-colors hover:text-ink"
-            />
-          ))}
-        </nav>
+        {(visibleDropdowns.length > 0 || visibleNavLinks.length > 0) && (
+          <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
+            {visibleDropdowns.map((dropdown) => (
+              <NavDropdownMenu key={dropdown.label} dropdown={dropdown} />
+            ))}
+            {visibleNavLinks.map((link) => (
+              <MarketingNavLink
+                key={link.label}
+                link={link}
+                className="text-ink-body transition-colors hover:text-ink"
+              />
+            ))}
+          </nav>
+        )}
 
         <div className="ml-auto hidden items-center gap-5 sm:flex">
-          <div className="text-sm font-medium">
-            <NavDropdownMenu dropdown={resourcesDropdown} />
-          </div>
+          {visibleResources.items.length > 0 && (
+            <div className="text-sm font-medium">
+              <NavDropdownMenu dropdown={visibleResources} />
+            </div>
+          )}
           <MarketingButton href="/register?next=/dashboard">
             Get Started
           </MarketingButton>
@@ -139,7 +159,7 @@ export function SiteHeader() {
             ))}
           </div>
 
-          {mainNavDropdowns.map((dropdown) => (
+          {visibleDropdowns.map((dropdown) => (
             <MobileNavSection
               key={dropdown.label}
               title={dropdown.label}
@@ -147,7 +167,7 @@ export function SiteHeader() {
             />
           ))}
 
-          {mainNavLinks.map((link) => (
+          {visibleNavLinks.map((link) => (
             <MarketingNavLink
               key={link.label}
               link={link}
@@ -155,10 +175,12 @@ export function SiteHeader() {
             />
           ))}
 
-          <MobileNavSection
-            title={resourcesDropdown.label}
-            links={resourcesDropdown.items}
-          />
+          {visibleResources.items.length > 0 && (
+            <MobileNavSection
+              title={visibleResources.label}
+              links={visibleResources.items}
+            />
+          )}
 
           <MarketingButton
             href="/register?next=/dashboard"

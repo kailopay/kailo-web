@@ -1,13 +1,10 @@
 import { ClosingCtaSection, FaqSection } from "./faq-section";
-import { CoverageSection } from "./coverage-section";
 import { DeveloperSection } from "./developer-section";
-import { FasterPayoutsSection } from "./faster-payouts-section";
 import { HeroSection } from "./hero-section";
-import { PaymentMethodsSection } from "./payment-methods-section";
+import { ProductBentoSection } from "./product-bento-section";
 import { SecuritySection } from "./security-section";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
-import { WhatYouCanBuildSection } from "./what-you-can-build-section";
 
 export function BusinessLandingPage() {
   return (
@@ -15,12 +12,9 @@ export function BusinessLandingPage() {
       <SiteHeader />
       <main className="flex-grow">
         <HeroSection />
-        <PaymentMethodsSection />
-        <WhatYouCanBuildSection />
-        <FasterPayoutsSection />
+        <ProductBentoSection />
         <DeveloperSection />
         <SecuritySection />
-        <CoverageSection />
         <FaqSection />
         <ClosingCtaSection />
       </main>

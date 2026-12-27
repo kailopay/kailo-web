@@ -1,5 +1,4 @@
-import { footerColumns, socialLinks, disabledMarketingLinkClass, isMarketingLinkEnabled } from "@/content/landing";
-import { cn } from "@/lib/cn";
+import { footerColumns, socialLinks, isMarketingLinkEnabled } from "@/content/landing";
 
 import { BrandLogo } from "../ui/brand-logo";
 import { MarketingNavLink } from "../ui/marketing-nav-link";
@@ -46,11 +45,11 @@ export function SiteFooter() {
         <div className="min-w-[200px] flex-[1_1_220px]">
           <BrandLogo className="mb-4" />
           <p className="mb-[22px] max-w-[30ch] text-[12.5px] leading-[1.7] text-ink-body">
-            Indonesia-first on-ramp and off-ramp infrastructure for Stellar
+            Sandbox IDR and XLM corridor on Stellar testnet. No real Rupiah
+            moves in this release.
           </p>
           <div className="flex flex-wrap gap-2.5">
-            {socialLinks.map((social) => {
-              const enabled = isMarketingLinkEnabled(social.href);
+            {socialLinks.filter((social) => isMarketingLinkEnabled(social.href)).map((social) => {
               const className =
                 "flex h-[34px] w-[34px] items-center justify-center rounded-full bg-paper-warm-2 text-ink-body transition-colors hover:text-ink";
 
@@ -66,18 +65,6 @@ export function SiteFooter() {
                 </svg>
               );
 
-              if (!enabled) {
-                return (
-                  <span
-                    key={social.label}
-                    aria-label={social.label}
-                    aria-disabled="true"
-                    className={cn(className, disabledMarketingLinkClass)}
-                  >
-                    {icon}
-                  </span>
-                );
-              }
 
               return (
                 <a
@@ -96,7 +83,13 @@ export function SiteFooter() {
         </div>
 
         <div className="grid flex-[2_1_480px] grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-8">
-          {footerColumns.map((column) => (
+          {footerColumns
+            .map((column) => ({
+              ...column,
+              links: column.links.filter((link) => isMarketingLinkEnabled(link.href)),
+            }))
+            .filter((column) => column.links.length > 0)
+            .map((column) => (
             <div key={column.title}>
               <div className="mb-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted-light">
                 {column.title}

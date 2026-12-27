@@ -12,8 +12,8 @@ export function HeroSection() {
       </div>
       <h1>IDR to XLM, the way Indonesia already pays.</h1>
       <p>
-        One API to buy XLM with Rupiah, or sell XLM back to IDR, using QRIS,
-        bank transfer, and e-wallets.
+        Quote Rupiah, pay with QRIS or bank transfer, and receive XLM on
+        Stellar testnet. Sell it back to IDR on the same sandbox corridor.
       </p>
       <div className="landing-hero-actions">
         <MarketingButton href="/register?next=/dashboard" size="md">

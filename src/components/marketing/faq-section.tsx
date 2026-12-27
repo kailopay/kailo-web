@@ -18,8 +18,11 @@ export function FaqSection() {
 
 export function ClosingCtaSection() {
   return (
-    <section className="landing-cta landing-section-warm">
-      <h2>Build the IDR on-ramp and off-ramp corridor on Stellar.</h2>
+    <section className="landing-cta landing-dark">
+      <h2>Run the sandbox IDR and XLM corridor.</h2>
+      <p className="landing-section-lead">
+        Try the Individuals widget, or create an account and open a test key.
+      </p>
       <MarketingButton href="/register?next=/dashboard" size="lg">
         Get Started
       </MarketingButton>
