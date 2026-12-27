@@ -19,7 +19,7 @@ kill -0 "$(cat "$STATE_DIR/web.pid")" 2>/dev/null || fail "frontend pid is not r
 
 home_code="$(curl -s -o /tmp/kailo-web-doctor-home.html -w '%{http_code}' "http://127.0.0.1:${WEB_PORT}/")"
 [[ "$home_code" == "200" ]] || fail "GET / returned HTTP $home_code"
-grep -q "crypto payment rail" /tmp/kailo-web-doctor-home.html || fail "homepage is missing the marketing headline"
+grep -q "The IDR and XLM corridor" /tmp/kailo-web-doctor-home.html || fail "homepage is missing the marketing headline"
 
 ready="$(curl -sf "${API_ORIGIN}/readyz")" || fail "backend ${API_ORIGIN}/readyz failed"
 [[ "$ready" == *'"status":"ready"'* ]] || fail "backend is not ready: $ready"

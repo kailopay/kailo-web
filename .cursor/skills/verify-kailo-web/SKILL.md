@@ -21,7 +21,7 @@ From the `kailo-web` repository root:
 
 If the local API is not ready, launch starts the backend with `kailo-be/.cursor/skills/verify-kailo-be/scripts/launch.sh`. Then it starts `API_ORIGIN=http://localhost:8080 npm run dev -- --port 3000` and waits until `GET /` returns 200.
 
-Ready means the homepage HTML contains the marketing headline and the frontend `/readyz` rewrite reaches the local API.
+Ready means the homepage HTML contains the marketing headline `The IDR and XLM corridor` and the frontend `/readyz` rewrite reaches the local API.
 
 Default ports: frontend `3000`, API `8080`. Two stacks cannot share those ports. Launch refuses to start when `3000` is owned by a process this run did not start.
 

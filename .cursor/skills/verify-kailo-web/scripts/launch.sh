@@ -57,7 +57,7 @@ echo $! > "$STATE_DIR/web.pid"
 
 for _ in $(seq 1 90); do
   if curl -sf "http://127.0.0.1:${WEB_PORT}/" -o "$STATE_DIR/home.html" \
-    && grep -q "crypto payment rail" "$STATE_DIR/home.html"; then
+    && grep -q "The IDR and XLM corridor" "$STATE_DIR/home.html"; then
     echo "Frontend ready at http://127.0.0.1:${WEB_PORT}"
     echo "STATE_DIR=$STATE_DIR"
     echo "ARTIFACT_DIR=$ARTIFACT_DIR"

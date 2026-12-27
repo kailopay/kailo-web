@@ -1,13 +1,14 @@
-import { Archivo } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 import { GoogleAuthPopupRoot } from "@/components/auth/google-auth-popup-root";
 
 import "../globals.css";
 import "../marketing/styles.css";
+import "../marketing/landing.css";
 
-const archivo = Archivo({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -17,7 +18,7 @@ export default function AuthRootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className={archivo.variable}>
+    <div className={`${jakarta.variable} ${jakarta.className}`}>
       <GoogleAuthPopupRoot>{children}</GoogleAuthPopupRoot>
     </div>
   );
