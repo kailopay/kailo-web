@@ -99,7 +99,7 @@ function DashboardCommandMenuDialog() {
   }, [query]);
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-start justify-center bg-black/25 px-4 pt-[18vh]">
+    <div className="fixed inset-0 z-[80] flex items-start justify-center bg-[rgba(15,15,20,0.42)] px-4 pt-[16vh]">
       <button
         type="button"
         aria-label="Close search"
@@ -108,25 +108,25 @@ function DashboardCommandMenuDialog() {
       />
       <Command
         shouldFilter={false}
-        className="relative z-10 w-full max-w-lg overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_16px_48px_rgba(15,15,20,0.16)]"
+        className="linear-command relative z-10 w-full max-w-[640px] overflow-hidden rounded-xl border border-[#e6e6e6] bg-white shadow-[0_12px_40px_rgba(15,15,20,0.12)]"
         label="Search dashboard"
       >
-        <div className="flex items-center gap-2 border-b border-neutral-200 px-3">
+        <div className="flex items-center gap-3 border-b border-neutral-200 px-4">
           <Search className="size-4 text-neutral-400" />
           <Command.Input
             autoFocus
             value={query}
             onValueChange={setQuery}
             placeholder="Search pages…"
-            className="h-11 w-full bg-transparent text-sm text-neutral-900 outline-none placeholder:text-neutral-400"
+            className="h-12 w-full border-0 bg-transparent text-[15px] text-neutral-950 shadow-none outline-none ring-0 placeholder:text-neutral-400 focus:border-0 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0"
           />
-          <kbd className="hidden rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 text-[10px] font-medium text-neutral-500 sm:inline">
+          <kbd className="hidden h-5 min-w-5 rounded border border-neutral-200 bg-neutral-50 px-1 text-[11px] font-medium leading-5 text-neutral-500 sm:inline">
             Esc
           </kbd>
         </div>
         <Command.List className="max-h-80 overflow-y-auto p-1.5">
           {filteredItems.length === 0 ? (
-            <div className="px-3 py-8 text-center text-sm text-neutral-500">
+            <div className="px-3 py-8 text-center text-[13px] text-neutral-500">
               No matching pages.
             </div>
           ) : (
@@ -141,7 +141,7 @@ function DashboardCommandMenuDialog() {
                     key={item.url}
                     value={item.title}
                     onSelect={() => goTo(item.url)}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-2 text-sm text-neutral-700 aria-selected:bg-neutral-100 aria-selected:text-neutral-950"
+                    className="flex h-10 cursor-pointer items-center gap-2.5 rounded-md px-2 text-[13px] text-neutral-700 aria-selected:bg-neutral-100 aria-selected:text-neutral-950"
                   >
                     <Icon className="size-4 text-neutral-500" />
                     {item.title}

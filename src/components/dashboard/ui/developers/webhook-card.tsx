@@ -11,7 +11,8 @@ import {
 } from "@/lib/kailopay/developer/webhooks";
 import { WebhookAvatar } from "@/components/dashboard/ui/developers/webhook-avatar";
 import { WebhookStatus } from "@/components/dashboard/ui/developers/webhook-status";
-import { Button, MenuItem, Popover } from "@dub/ui";
+import { Button, MenuItem } from "@dub/ui";
+import { PopoverMenu as Popover } from "@/components/dashboard/ui/popover";
 import { Dots, Trash, Webhook } from "@dub/ui/icons";
 import { Command } from "cmdk";
 

@@ -63,7 +63,7 @@ export function PageContentHeader({
                     <ChevronLeft className="size-4" />
                   </Link>
                 )}
-                <h1 className="min-w-0 truncate text-[15px] font-semibold leading-6 text-neutral-950">
+                <h1 className="min-w-0 truncate font-heading text-[15px] font-semibold leading-6 tracking-[-0.01em] text-neutral-950">
                   {title}
                 </h1>
                 {finalTitleInfo}

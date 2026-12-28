@@ -9,7 +9,7 @@ import { UpgradeBanner } from "@/components/dashboard/ui/layout/upgrade-banner";
 export function DashboardChrome({ children }: { children: React.ReactNode }) {
   return (
     <DashboardCommandMenuProvider>
-      <div className="min-h-screen w-full bg-[#f4f4f5]">
+      <div className="min-h-screen w-full bg-white">
         <EnvironmentBanner />
         <UpgradeBanner />
         <MainNav sidebar={DashboardSidebarNav}>

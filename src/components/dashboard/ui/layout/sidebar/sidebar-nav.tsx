@@ -60,7 +60,7 @@ export function SidebarNav({
 
   return (
     <div
-      className="h-full w-[var(--sidebar-width)] bg-[#f4f4f5]"
+      className="h-full w-[var(--sidebar-width)] bg-white"
       style={
         {
           "--sidebar-width": `${SIDEBAR_WIDTH}px`,
@@ -148,10 +148,10 @@ function NavItem({ item }: { item: NavItemType }) {
         "group flex h-8 items-center justify-between rounded-md px-2 text-[13px] leading-none transition-colors",
         "outline-none focus-visible:ring-2 focus-visible:ring-neutral-400/50",
         isActive
-          ? "bg-white font-medium text-neutral-950 shadow-[0_0_0_1px_rgba(15,15,20,0.04)]"
+          ? "bg-neutral-100 font-medium text-neutral-950"
           : locked
             ? "cursor-not-allowed text-neutral-400"
-            : "text-neutral-600 hover:bg-white/70 hover:text-neutral-900",
+            : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900",
       )}
       aria-disabled={locked}
     >

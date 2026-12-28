@@ -1,7 +1,7 @@
 "use client";
 
 import { InviteTeammatesForm } from "@/components/dashboard/ui/team/invite-teammates-form";
-import { Modal } from "@dub/ui";
+import { AppModal } from "@/components/dashboard/ui/modals/app-modal";
 import {
   Dispatch,
   SetStateAction,
@@ -22,27 +22,23 @@ function InviteMemberModal({
   onInvited?: () => void;
 }) {
   return (
-    <Modal
-      showModal={showInviteMemberModal}
-      setShowModal={setShowInviteMemberModal}
-      className="max-h-[95dvh]"
+    <AppModal
+      open={showInviteMemberModal}
+      onOpenChange={setShowInviteMemberModal}
+      title="Invite teammates"
+      description="Invite teammates with different roles and permissions. Invitations will be valid for 14 days."
+      className="max-h-[95dvh] overflow-y-auto"
+      bodyClassName="p-0"
     >
-      <div className="space-y-2 border-b border-neutral-200 px-4 py-4 sm:px-6">
-        <h3 className="text-lg font-medium">Invite teammates</h3>
-        <p className="text-sm text-neutral-500">
-          Invite teammates with different roles and permissions. Invitations will
-          be valid for 14 days.
-        </p>
-      </div>
       <InviteTeammatesForm
         organizationId={organizationId}
         onSuccess={() => {
           setShowInviteMemberModal(false);
           onInvited?.();
         }}
-        className="bg-neutral-50 px-4 py-4 sm:px-6"
+        className="bg-white px-5 py-5"
       />
-    </Modal>
+    </AppModal>
   );
 }
 
@@ -64,11 +60,7 @@ export function useInviteMemberModal({
         onInvited={onInvited}
       />
     );
-  }, [
-    organizationId,
-    showInviteMemberModal,
-    onInvited,
-  ]);
+  }, [organizationId, showInviteMemberModal, onInvited]);
 
   return useMemo(
     () => ({

@@ -1,7 +1,8 @@
 "use client";
 
 import { useDashboardShell } from "@/components/dashboard/ui/layout/dashboard-shell-context";
-import { Avatar, Popover } from "@dub/ui";
+import { Avatar } from "@dub/ui";
+import { PopoverMenu as Popover } from "@/components/dashboard/ui/popover";
 import { cn } from "@dub/utils";
 import { ChevronDown, CircleUser, LogOut } from "lucide-react";
 import Link from "next/link";
@@ -55,7 +56,7 @@ export function OrgDropdown({ placement = "switcher" }: { placement?: "switcher"
             onClick={() => setOpenPopover(!openPopover)}
             className={cn(
               "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-sm text-neutral-800 transition-colors duration-75",
-              "hover:bg-white/80 active:bg-white data-[state=open]:bg-white",
+              "hover:bg-neutral-100 active:bg-neutral-100 data-[state=open]:bg-neutral-100",
               "outline-none focus-visible:ring-2 focus-visible:ring-neutral-400/50",
             )}
           >
@@ -107,7 +108,7 @@ function OrgList({
   setOpenPopover: (open: boolean) => void;
 }) {
   return (
-    <div className="w-72 rounded-xl bg-white text-sm">
+    <div className="w-72 rounded-lg bg-white text-sm">
       <div className="border-b border-neutral-200 px-3 py-3">
         <div className="flex items-center gap-x-2.5 text-left">
           <div className="flex size-8 shrink-0 overflow-hidden rounded-full">

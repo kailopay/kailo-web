@@ -1,12 +1,19 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Geist_Mono, Inter } from "next/font/google";
 
 import { DashboardProviders } from "@/components/dashboard/providers";
 
 import "@/app/dashboard.css";
 
-const geistSans = Geist({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -20,7 +27,9 @@ export default function DashboardRootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`${geistSans.variable} ${geistMono.variable} min-h-screen`}>
+    <div
+      className={`${inter.variable} ${archivo.variable} ${geistMono.variable} ${inter.className} dashboard-app min-h-screen`}
+    >
       <DashboardProviders>{children}</DashboardProviders>
     </div>
   );

@@ -14,12 +14,13 @@ import {
   Avatar,
   Button,
   MenuItem,
-  Popover,
   StatusBadge,
   Table,
   usePagination,
   useTable,
 } from "@dub/ui";
+import { PopoverMenu as Popover } from "@/components/dashboard/ui/popover";
+
 import { Dots, PenWriting, Trash, Users } from "@dub/ui/icons";
 import { formatDate, timeAgo } from "@dub/utils";
 import type { Row } from "@tanstack/react-table";

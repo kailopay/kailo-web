@@ -1,8 +1,16 @@
 "use client";
 
-import { Modal } from "@dub/ui";
-import { cn } from "@dub/utils";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
+import { cn } from "@/lib/dashboard/utils";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/dashboard/ui/dialog";
+import type { ReactNode } from "react";
 
 type AppModalProps = {
   open: boolean;
@@ -29,41 +37,49 @@ export function AppModal({
   preventDefaultClose,
   onClose,
 }: AppModalProps) {
-  const setShowModal: Dispatch<SetStateAction<boolean>> = (show) => {
-    const nextOpen = typeof show === "function" ? show(open) : show;
-    onOpenChange(nextOpen);
-
-    if (!nextOpen) {
-      onClose?.();
-    }
-  };
-
   return (
-    <Modal
-      showModal={open}
-      setShowModal={setShowModal}
-      className={cn("max-w-md", className)}
-      preventDefaultClose={preventDefaultClose}
-      onClose={onClose}
+    <Dialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen && preventDefaultClose) {
+          return;
+        }
+
+        onOpenChange(nextOpen);
+
+        if (!nextOpen) {
+          onClose?.();
+        }
+      }}
     >
-      <div className="border-b border-neutral-200 px-4 py-4 sm:px-6">
-        <h3 className="text-lg font-medium text-neutral-900">{title}</h3>
-        {description ? (
-          <p className="mt-1 text-sm text-neutral-500">{description}</p>
+      <DialogContent
+        showCloseButton={false}
+        className={cn("max-w-md gap-0 overflow-hidden p-0", className)}
+      >
+        <DialogHeader className="border-b border-[#e6e6e6] bg-white px-5 py-4">
+          <DialogTitle className="text-[15px] font-semibold tracking-[-0.01em] text-neutral-950">
+            {title}
+          </DialogTitle>
+          {description ? (
+            <DialogDescription className="text-[13px] leading-5 text-neutral-500">
+              {description}
+            </DialogDescription>
+          ) : (
+            <DialogDescription className="sr-only">{title}</DialogDescription>
+          )}
+        </DialogHeader>
+
+        {children ? (
+          <div className={cn("space-y-4 bg-white px-5 py-5", bodyClassName)}>{children}</div>
         ) : null}
-      </div>
 
-      {children ? (
-        <div className={cn("space-y-4 bg-neutral-50 px-4 py-6 sm:px-6", bodyClassName)}>
-          {children}
-        </div>
-      ) : null}
-
-      {footer ? (
-        <div className="flex flex-col-reverse gap-2 border-t border-neutral-200 bg-white px-4 py-4 sm:flex-row sm:justify-end sm:px-6">
-          {footer}
-        </div>
-      ) : null}
-    </Modal>
+        {footer ? (
+          <DialogFooter className="border-t border-[#e6e6e6] bg-white px-5 py-3">
+            {footer}
+          </DialogFooter>
+        ) : null}
+        <DialogClose className="sr-only">Close</DialogClose>
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -75,7 +75,7 @@ export function MainNav({
 
   return (
     <div
-      className="min-h-screen w-full bg-[#f4f4f5] lg:grid lg:grid-cols-[min-content_minmax(0,1fr)]"
+      className="min-h-screen w-full bg-white lg:grid lg:grid-cols-[min-content_minmax(0,1fr)]"
       style={
         hasTopBanner
           ? ({
@@ -96,7 +96,7 @@ export function MainNav({
             "lg:h-[calc(100dvh-var(--dashboard-top-banner-height))] lg:top-[var(--dashboard-top-banner-height)]",
         )}
       >
-        <div className="h-full w-min max-w-full bg-[#f4f4f5]">
+        <div className="h-full w-min max-w-full border-r border-neutral-200 bg-white">
           <Sidebar />
         </div>
       </div>
@@ -105,7 +105,7 @@ export function MainNav({
       {isOpen ? (
         <div
           className={cn(
-            "fixed inset-0 z-50 bg-black/20 backdrop-blur-sm lg:hidden",
+            "fixed inset-0 z-50 bg-[rgba(15,15,20,0.42)] lg:hidden",
             hasTopBanner && "top-[var(--dashboard-top-banner-height)]",
           )}
           onClick={(e) => {
@@ -117,7 +117,7 @@ export function MainNav({
         >
           <div
             className={cn(
-              "relative h-full w-min max-w-[85vw] bg-[#f4f4f5]",
+              "relative h-full w-min max-w-[85vw] border-r border-neutral-200 bg-white",
               hasTopBanner
                 ? "h-[calc(100dvh-var(--dashboard-top-banner-height))]"
                 : "h-dvh",
@@ -132,7 +132,7 @@ export function MainNav({
       <div
         className={cn(
           "min-w-0 w-full lg:col-start-2",
-          "bg-[#f4f4f5] lg:py-2 lg:pr-2",
+          "bg-white",
           hasTopBanner
             ? "h-[calc(100vh-var(--dashboard-top-banner-height))]"
             : "min-h-dvh h-dvh",
@@ -141,7 +141,7 @@ export function MainNav({
       >
         <div
           id={DUB_DASHBOARD_MAIN_SCROLL_ID}
-          className="relative h-full overflow-y-auto bg-white lg:rounded-xl lg:border lg:border-neutral-200/80 lg:shadow-[0_1px_2px_rgba(15,15,20,0.04)]"
+          className="relative h-full overflow-y-auto bg-white"
         >
           <SideNavContext.Provider value={{ isOpen, setIsOpen }}>
             {children}

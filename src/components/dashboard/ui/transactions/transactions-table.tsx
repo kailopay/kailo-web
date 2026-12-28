@@ -23,7 +23,6 @@ import {
   CopyText,
   EditColumnsButton,
   MenuItem,
-  Popover,
   Table,
   TimestampTooltip,
   useColumnVisibility,
@@ -32,6 +31,8 @@ import {
   useRouterStuff,
   useTable,
 } from "@dub/ui";
+import { PopoverMenu as Popover } from "@/components/dashboard/ui/popover";
+
 import { CircleCheck, Copy, Dots, Users } from "@dub/ui/icons";
 import { formatDate } from "@dub/utils";
 import type { Row, Table as TableType } from "@tanstack/react-table";
