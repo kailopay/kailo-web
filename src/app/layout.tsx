@@ -1,23 +1,10 @@
 import type { Metadata } from "next";
-import { Archivo, Inter } from "next/font/google";
 import { Suspense } from "react";
 
 import { NProgressBar } from "@/components/navigation/nprogress-bar";
 import { BRAND_NAME } from "@/content/landing";
 
 import "./nprogress.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  variable: "--font-archivo",
-  display: "swap",
-});
 
 const pageTitle = `IDR On-Ramp and Off-Ramp for Stellar | ${BRAND_NAME}`;
 const pageDescription =
@@ -70,7 +57,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${archivo.variable}`}>
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

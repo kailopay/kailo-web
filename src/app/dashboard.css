@@ -11,13 +11,13 @@ html {
 
 body {
   background: #ffffff;
-  font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jakarta, "Plus Jakarta Sans"), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 .dashboard-app {
   background: #ffffff;
   color: #171717;
-  font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jakarta, "Plus Jakarta Sans"), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 body h1,
@@ -28,7 +28,7 @@ body .font-heading,
 .dashboard-app h2,
 .dashboard-app h3,
 .dashboard-app .font-heading {
-  font-family: var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jakarta, "Plus Jakarta Sans"), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {

@@ -1,18 +1,12 @@
-import { Archivo, Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
 import { DashboardProviders } from "@/components/dashboard/providers";
 
 import "@/app/dashboard.css";
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  variable: "--font-archivo",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -28,7 +22,7 @@ export default function DashboardRootLayout({
 }) {
   return (
     <div
-      className={`${inter.variable} ${archivo.variable} ${geistMono.variable} ${inter.className} dashboard-app min-h-screen`}
+      className={`${jakarta.variable} ${geistMono.variable} ${jakarta.className} dashboard-app min-h-screen`}
     >
       <DashboardProviders>{children}</DashboardProviders>
     </div>
