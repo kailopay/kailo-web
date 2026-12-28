@@ -4,8 +4,8 @@ import type { WebhookDeliveryRow } from "@/lib/dashboard/webhooks/types";
 import {
   Button,
   CopyText,
-  Sheet,
 } from "@dub/ui";
+import { Sheet } from "@/components/dashboard/ui/dashboard-sheet";
 import {
   ChevronLeft,
   ChevronRight,

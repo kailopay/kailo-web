@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CreatePaymentDialog } from "@/components/dashboard/payments/create-payment-dialog";
-import { Button, Popover } from "@dub/ui";
+import { Button } from "@dub/ui";
+import { PopoverMenu as Popover } from "@/components/dashboard/ui/popover";
 import { CreditCard, Hyperlink, InvoiceDollar, Plus2 } from "@dub/ui/icons";
 import { ChevronDown } from "lucide-react";
 import type { ComponentType, ReactNode, SVGProps } from "react";

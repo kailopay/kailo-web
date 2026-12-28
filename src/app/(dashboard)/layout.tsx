@@ -1,12 +1,13 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
 import { DashboardProviders } from "@/components/dashboard/providers";
 
 import "@/app/dashboard.css";
 
-const geistSans = Geist({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-jakarta",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -20,7 +21,9 @@ export default function DashboardRootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`${geistSans.variable} ${geistMono.variable} min-h-screen`}>
+    <div
+      className={`${jakarta.variable} ${geistMono.variable} ${jakarta.className} dashboard-app min-h-screen`}
+    >
       <DashboardProviders>{children}</DashboardProviders>
     </div>
   );

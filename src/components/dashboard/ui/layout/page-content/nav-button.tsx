@@ -11,9 +11,10 @@ export function NavButton() {
     <Button
       type="button"
       variant="outline"
+      aria-label="Open navigation"
       onClick={() => setIsOpen((o) => !o)}
       icon={<LayoutSidebar className="size-4" />}
-      className="h-auto w-fit p-1 lg:hidden"
+      className="h-8 w-8 p-1 lg:hidden"
     />
   );
 }

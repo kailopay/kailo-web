@@ -15,9 +15,10 @@ import { useSetDashboardPageHeader } from "@/components/dashboard/ui/layout/dash
 import {
   Button,
   MenuItem,
-  Popover,
   useCopyToClipboard,
 } from "@dub/ui";
+import { PopoverMenu as Popover } from "@/components/dashboard/ui/popover";
+
 import { ChevronRight, Copy, Dots, Users } from "@dub/ui/icons";
 import { Command } from "cmdk";
 import { Pencil } from "lucide-react";

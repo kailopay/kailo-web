@@ -16,7 +16,8 @@ import { FormFieldLabel } from "@/components/dashboard/ui/forms/form-field-label
 import { FormInput } from "@/components/dashboard/ui/forms/form-input";
 import { FormTextarea } from "@/components/dashboard/ui/forms/form-textarea";
 import { ValidatedSubmitButton } from "@/components/dashboard/ui/forms/validated-submit-button";
-import { Button, Sheet } from "@dub/ui";
+import { Button } from "@dub/ui";
+import { Sheet } from "@/components/dashboard/ui/dashboard-sheet";
 import { Xmark } from "@dub/ui/icons";
 import { toast } from "sonner";
 
@@ -159,7 +160,7 @@ export function EditCustomerSheet({
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
       <form onSubmit={(event) => void handleUpdate(event)} className="flex h-full flex-col">
-        <div className="sticky top-0 z-10 border-b border-neutral-200 bg-neutral-50">
+        <div className="sticky top-0 z-10 border-b border-[#e6e6e6] bg-white">
           <div className="flex h-16 items-center justify-between px-6 py-4">
             <div className="min-w-0">
               <Sheet.Title>Edit customer</Sheet.Title>

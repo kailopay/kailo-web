@@ -10,7 +10,25 @@ html {
 }
 
 body {
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: #ffffff;
+  font-family: var(--font-jakarta, "Plus Jakarta Sans"), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.dashboard-app {
+  background: #ffffff;
+  color: #171717;
+  font-family: var(--font-jakarta, "Plus Jakarta Sans"), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+body h1,
+body h2,
+body h3,
+body .font-heading,
+.dashboard-app h1,
+.dashboard-app h2,
+.dashboard-app h3,
+.dashboard-app .font-heading {
+  font-family: var(--font-jakarta, "Plus Jakarta Sans"), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -20,36 +38,36 @@ body {
     --primary-hover: var(--brand-primary-hover);
     --primary-foreground: var(--brand-primary-foreground);
 
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --background: #ffffff;
+    --foreground: #171717;
+    --card: #ffffff;
+    --card-foreground: #171717;
+    --popover: #ffffff;
+    --popover-foreground: #171717;
+    --secondary: #f7f7f8;
+    --secondary-foreground: #171717;
+    --muted: #f7f7f8;
+    --muted-foreground: #737373;
+    --accent: #ececee;
+    --accent-foreground: #171717;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: var(--primary);
+    --border: #e5e5e5;
+    --input: #e5e5e5;
+    --ring: #171717;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: var(--primary);
+    --radius: 0.5rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #171717;
+    --sidebar-primary: #171717;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #ececee;
+    --sidebar-accent-foreground: #171717;
+    --sidebar-border: #e5e5e5;
+    --sidebar-ring: #171717;
     --sandbox-banner: #0f3359;
     --sandbox-banner-border: #0a2644;
     --sandbox-banner-foreground: #ffffff;
@@ -158,6 +176,58 @@ body {
   }
 }
 
+/* Linear radii: 6px controls, 12px panels, dialogs, and menus. */
+body [class*="rounded-xl"],
+body [class*="rounded-2xl"] {
+  border-radius: 12px;
+}
+
+body :is(button, [data-slot="button"], input, textarea, select):not(.rounded-full) {
+  border-radius: 6px;
+}
+
+#modal-backdrop,
+[data-slot="dialog-overlay"],
+[data-slot="sheet-overlay"] {
+  background-color: rgba(15, 15, 20, 0.42) !important;
+  backdrop-filter: none !important;
+}
+
+#modal-backdrop + [role="dialog"],
+[data-slot="dialog-content"],
+[data-slot="popover-content"],
+[data-slot="dropdown-menu-content"] {
+  border-radius: 12px !important;
+  border: 1px solid #e6e6e6 !important;
+  background: #ffffff !important;
+  box-shadow: 0 12px 40px rgba(15, 15, 20, 0.12) !important;
+}
+
+[role="dialog"] .bg-neutral-50,
+[data-slot="dialog-content"] .bg-neutral-50,
+[data-slot="sheet-content"] .bg-neutral-50 {
+  background-color: #ffffff !important;
+}
+
+[role="dialog"] :is(input, textarea, select):focus,
+[data-slot="dialog-content"] :is(input, textarea, select):focus,
+[data-slot="sheet-content"] :is(input, textarea, select):focus {
+  outline: none !important;
+  border-color: #5e6ad2 !important;
+  box-shadow: 0 0 0 3px rgba(94, 106, 210, 0.18) !important;
+}
+
+.linear-command input,
+.linear-command input:focus,
+.linear-command input:focus-visible {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
 .dub-scrollbar {
   scrollbar-width: auto;
   scrollbar-color: #d1d5db #ffffff;
@@ -205,22 +275,29 @@ body > div:has(.stellar-wallets-kit) {
   z-index: 9999 !important;
 }
 
-/* Primary buttons — @dub/ui + shadcn dashboard button */
+/* Primary buttons — Linear-style near-black actions on the dashboard */
 button.border-primary.bg-primary.text-primary-foreground:not(:disabled),
 [data-slot="button"]:not(:disabled).bg-primary {
-  border-color: var(--primary) !important;
-  background-color: var(--primary) !important;
-  color: var(--primary-foreground) !important;
+  border-color: #171717 !important;
+  background-color: #171717 !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
 }
 
 button.border-primary.bg-primary.text-primary-foreground:not(:disabled):hover,
 [data-slot="button"]:not(:disabled).bg-primary:hover {
-  background-color: var(--primary-hover) !important;
+  background-color: #2a2a2a !important;
 }
 
 button.border-primary.bg-primary.text-primary-foreground:not(:disabled):hover,
 button.border-primary.bg-primary:not(:disabled):hover {
-  --tw-ring-color: color-mix(in srgb, var(--primary) 20%, transparent) !important;
+  --tw-ring-color: color-mix(in srgb, #171717 16%, transparent) !important;
+}
+
+button.border-border-subtle.bg-bg-default,
+button.border-neutral-200.bg-white {
+  border-radius: 6px;
 }
 
 /* Links / text actions using primary token */

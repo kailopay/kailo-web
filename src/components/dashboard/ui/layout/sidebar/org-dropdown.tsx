@@ -1,7 +1,8 @@
 "use client";
 
 import { useDashboardShell } from "@/components/dashboard/ui/layout/dashboard-shell-context";
-import { Avatar, Popover } from "@dub/ui";
+import { Avatar } from "@dub/ui";
+import { PopoverMenu as Popover } from "@/components/dashboard/ui/popover";
 import { cn } from "@dub/utils";
 import { ChevronDown, CircleUser, LogOut } from "lucide-react";
 import Link from "next/link";
@@ -54,19 +55,19 @@ export function OrgDropdown({ placement = "switcher" }: { placement?: "switcher"
             type="button"
             onClick={() => setOpenPopover(!openPopover)}
             className={cn(
-              "flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-sm text-white transition-all duration-75",
-              "hover:bg-white/10 active:bg-white/15 data-[state=open]:bg-white/15",
-              "outline-none focus-visible:ring-2 focus-visible:ring-white/50",
+              "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-sm text-neutral-800 transition-colors duration-75",
+              "hover:bg-neutral-100 active:bg-neutral-100 data-[state=open]:bg-neutral-100",
+              "outline-none focus-visible:ring-2 focus-visible:ring-neutral-400/50",
             )}
           >
-            <div className="flex size-8 shrink-0 overflow-hidden rounded-full">
+            <div className="flex size-7 shrink-0 overflow-hidden rounded-full">
               <UserProfileMark user={user} className="size-full" />
             </div>
             <div className="min-w-0 flex-1 text-left">
-              <div className="truncate font-medium text-white">{getUserDisplayName(user)}</div>
-              <div className="truncate text-xs text-white/70">{user.email}</div>
+              <div className="truncate text-[13px] font-medium text-neutral-900">{getUserDisplayName(user)}</div>
+              <div className="truncate text-[11px] text-neutral-500">{user.email}</div>
             </div>
-            <ChevronDown className="size-4 shrink-0 text-white/70" />
+            <ChevronDown className="size-3.5 shrink-0 text-neutral-400" />
           </button>
         ) : (
           <button
@@ -92,7 +93,7 @@ function OrgDropdownPlaceholder({ placement = "switcher" }: { placement?: "switc
   return (
     <div
       className={cn(
-        "animate-pulse rounded-lg bg-white/20",
+        "animate-pulse rounded-lg bg-neutral-200",
         placement === "sidebar-bottom" ? "h-12 w-full" : "size-11",
       )}
     />
@@ -107,7 +108,7 @@ function OrgList({
   setOpenPopover: (open: boolean) => void;
 }) {
   return (
-    <div className="w-72 rounded-xl bg-white text-sm">
+    <div className="w-72 rounded-lg bg-white text-sm">
       <div className="border-b border-neutral-200 px-3 py-3">
         <div className="flex items-center gap-x-2.5 text-left">
           <div className="flex size-8 shrink-0 overflow-hidden rounded-full">

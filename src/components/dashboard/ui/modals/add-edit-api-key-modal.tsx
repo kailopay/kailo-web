@@ -1,13 +1,15 @@
 "use client";
 
 import { apiKeyErrorMessage, createApiKey } from "@/lib/kailopay/developer/api-keys";
-import { Button, Modal } from "@dub/ui";
+import { Button } from "@/components/dashboard/ui/button";
+import { Input } from "@/components/dashboard/ui/input";
+import { Label } from "@/components/dashboard/ui/label";
+import { AppModal } from "@/components/dashboard/ui/modals/app-modal";
 import {
   Dispatch,
   FormEvent,
   SetStateAction,
   useCallback,
-  useEffect,
   useMemo,
   useState,
 } from "react";
@@ -27,15 +29,6 @@ function CreateApiKeyModal({
   const [saving, setSaving] = useState(false);
   const [name, setName] = useState("");
 
-  useEffect(() => {
-    if (!showCreateApiKeyModal) {
-      return;
-    }
-
-    setName("");
-    setSaving(false);
-  }, [showCreateApiKeyModal]);
-
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setSaving(true);
@@ -54,47 +47,39 @@ function CreateApiKeyModal({
   };
 
   return (
-    <Modal
-      showModal={showCreateApiKeyModal}
-      setShowModal={setShowCreateApiKeyModal}
+    <AppModal
+      open={showCreateApiKeyModal}
+      onOpenChange={(open) => {
+        if (open && !showCreateApiKeyModal) {
+          setName("");
+          setSaving(false);
+        }
+        setShowCreateApiKeyModal(open);
+      }}
+      title="Create API key"
       className="max-w-lg"
+      footer={
+        <Button type="submit" form="create-api-key-form" disabled={!name.trim()} isLoading={saving}>
+          Create API key
+        </Button>
+      }
     >
-      <h3 className="border-b border-neutral-200 px-4 py-4 text-lg font-medium sm:px-6">
-        Create API key
-      </h3>
-
-      <form
-        onSubmit={onSubmit}
-        className="flex flex-col space-y-4 bg-neutral-50 px-4 py-8 text-left sm:px-10"
-      >
-        <div>
-          <label htmlFor="api-key-name">
-            <h2 className="text-sm font-medium text-neutral-900">Name</h2>
-          </label>
-          <div className="relative mt-2 rounded-md shadow-sm">
-            <input
-              id="api-key-name"
-              className="block w-full rounded-md border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-neutral-500 focus:outline-none focus:ring-neutral-500 sm:text-sm"
-              required
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              placeholder="Production server"
-              autoFocus
-              autoComplete="off"
-            />
-          </div>
-          <p className="mt-2 text-sm text-neutral-500">
-            Use a descriptive name so you can identify this key later.
-          </p>
-        </div>
-
-        <Button
-          text="Create API key"
-          disabled={!name.trim()}
-          loading={saving}
+      <form id="create-api-key-form" onSubmit={onSubmit} className="space-y-2">
+        <Label htmlFor="api-key-name">Name</Label>
+        <Input
+          id="api-key-name"
+          required
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          placeholder="Production server"
+          autoFocus
+          autoComplete="off"
         />
+        <p className="text-[13px] leading-5 text-neutral-500">
+          Use a descriptive name so you can identify this key later.
+        </p>
       </form>
-    </Modal>
+    </AppModal>
   );
 }
 

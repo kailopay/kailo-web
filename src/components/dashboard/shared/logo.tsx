@@ -22,7 +22,8 @@ export function Logo({
       alt="KailoPay"
       width={LOGO_WIDTH}
       height={LOGO_HEIGHT}
-      className={cn("h-8 w-auto object-contain", className)}
+      className={cn("object-contain", className ?? "h-8 w-auto")}
+      style={{ width: "auto" }}
       {...props}
     />
   );

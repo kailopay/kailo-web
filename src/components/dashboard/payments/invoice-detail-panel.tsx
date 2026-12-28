@@ -31,10 +31,11 @@ import { useSetDashboardPageHeader } from "@/components/dashboard/ui/layout/dash
 import {
   Button,
   MenuItem,
-  Popover,
   StatusBadge,
   useCopyToClipboard,
 } from "@dub/ui";
+import { PopoverMenu as Popover } from "@/components/dashboard/ui/popover";
+
 import {
   ChevronRight,
   Copy,

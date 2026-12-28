@@ -3,12 +3,12 @@
 import {
   AnimatedSizeContainer,
   Button,
-  Modal,
-  Popover,
   TabSelect,
   ToggleGroup,
   useMediaQuery,
 } from "@dub/ui";
+import { AppModal } from "@/components/dashboard/ui/modals/app-modal";
+import { PopoverMenu as Popover } from "@/components/dashboard/ui/popover";
 import { cn } from "@dub/utils";
 import { ChevronsUpDown } from "lucide-react";
 import {
@@ -62,15 +62,14 @@ export function AnalyticsCard<T extends string>({
 
   return (
     <>
-      <Modal
-        showModal={showModal}
-        setShowModal={setShowModal}
-        className="max-w-lg px-0"
+      <AppModal
+        open={showModal}
+        onOpenChange={setShowModal}
+        title={selectedTab?.label ?? "Details"}
+        description={eventLabel}
+        className="max-w-lg"
+        bodyClassName="p-0"
       >
-        <div className="flex items-center justify-between border-b border-neutral-200 px-6 py-4">
-          <h1 className="text-lg font-semibold">{selectedTab?.label}</h1>
-          <p className="text-xs uppercase text-neutral-500">{eventLabel}</p>
-        </div>
         {subTabs && selectedSubTabId && onSelectSubTab && (
           <SubTabs
             subTabs={subTabs}
@@ -79,10 +78,10 @@ export function AnalyticsCard<T extends string>({
           />
         )}
         {children({ setShowModal })}
-      </Modal>
+      </AppModal>
       <div
         className={cn(
-          "group relative z-0 h-[400px] overflow-hidden rounded-lg border border-neutral-200 bg-white sm:rounded-xl",
+          "group relative z-0 h-[360px] overflow-hidden rounded-lg border border-neutral-200 bg-white",
           className,
         )}
       >

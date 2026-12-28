@@ -74,7 +74,7 @@ export function ChartSection({
 
   return (
     <div className="w-full overflow-hidden bg-white">
-      <div className="border border-neutral-200 sm:rounded-t-xl">
+      <div className="border border-neutral-200 sm:rounded-t-lg">
         <MetricTabs
           tab={selectedTab}
           totals={totals}
@@ -84,9 +84,9 @@ export function ChartSection({
           paymentsLabel={paymentsLabel}
         />
       </div>
-      <div className="relative overflow-hidden border-x border-b border-neutral-200 sm:rounded-b-xl">
-        <div className="p-5 pt-10 sm:p-10">
-          <div className="flex h-96 w-full items-center justify-center">
+      <div className="relative overflow-hidden border-x border-b border-neutral-200 sm:rounded-b-lg">
+        <div className="p-4 pt-6 sm:p-6">
+          <div className="flex h-72 w-full items-center justify-center sm:h-80">
             {isLoading ? (
               <div className="h-8 w-8 animate-spin rounded-full border-2 border-neutral-200 border-t-neutral-600" />
             ) : chartData.length > 0 ? (

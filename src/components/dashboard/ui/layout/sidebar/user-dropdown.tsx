@@ -1,7 +1,8 @@
 "use client";
 
 import { useDashboardShell } from "@/components/dashboard/ui/layout/dashboard-shell-context";
-import { Icon, Popover } from "@dub/ui";
+import { Icon } from "@dub/ui";
+import { PopoverMenu as Popover } from "@/components/dashboard/ui/popover";
 import { cn } from "@dub/utils";
 import { CircleUser, LogOut } from "lucide-react";
 import { signOutAndRedirect } from "@/lib/kailopay/auth";

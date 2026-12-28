@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "@dub/utils";
 import { PropsWithChildren } from "react";
 import {
@@ -19,14 +21,14 @@ export function PageContent({
   return (
     <div
       className={cn(
-        "flex min-h-full flex-col rounded-t-[inherit] bg-neutral-100 lg:bg-white",
+        "flex min-h-full flex-col rounded-t-[inherit] bg-white",
         className,
       )}
     >
       <PageContentHeader {...headerProps} />
       <div
         className={cn(
-          "flex-1 rounded-t-[inherit] bg-white pt-3 lg:pt-5",
+          "flex-1 rounded-t-[inherit] bg-white pt-4",
           contentWrapperClassName,
         )}
       >
